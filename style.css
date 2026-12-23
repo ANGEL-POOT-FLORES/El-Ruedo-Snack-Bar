@@ -264,6 +264,11 @@ body {
   border-bottom: none;
 }
 
+.tarjeta-platillo__info {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
 /* Textos dentro de los bloques: tipografía normal */
 .tarjeta-platillo__titulo {
   margin: 0;
@@ -274,6 +279,14 @@ body {
   color: var(--texto);
   overflow-wrap: anywhere;
   min-width: 0;
+}
+
+.tarjeta-platillo__nota {
+  margin: 0.2rem 0 0;
+  color: var(--muted);
+  font-size: clamp(0.78rem, 1.7vw, 0.88rem);
+  font-style: italic;
+  overflow-wrap: anywhere;
 }
 
 .tarjeta-platillo__precio {
@@ -290,6 +303,10 @@ body {
   color: var(--muted);
   font-size: clamp(0.86rem, 1.8vw, 0.95rem);
   overflow-wrap: anywhere;
+}
+
+.tarjeta-platillo__desc--top {
+  margin: 0 0 0.65rem;
 }
 
 .tarjeta-platillo__sabores {
