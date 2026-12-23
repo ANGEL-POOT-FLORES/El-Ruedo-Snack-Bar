@@ -13,10 +13,14 @@ const DATOS_RESTAURANTE = {
   locale: "es-MX"
 };
 
+const RUTA_TITULOS_IMG = "assets";
+const EXTENSION_TITULOS_IMG = "png";
+
 const MENU_SECCIONES = [
   {
     id: "alitas",
     titulo: "Alitas",
+    usarImagenTitulo: true,
     bloqueUnico: {
       sabores: "FRITAS, EMPANIZADAS, BBQ, TAMARINDO, HABANERO, BUFALO Y MANGO HABANERO.",
       incluye: "",
@@ -31,6 +35,7 @@ const MENU_SECCIONES = [
   {
     id: "boneless",
     titulo: "Boneless",
+    usarImagenTitulo: true,
     bloqueUnico: {
       sabores: "BBQ, PIÑA, TAMARINDO, HABANERO PARMESANO, BUFALO Y MANGO HABANERO.",
       incluye: "PAPAS A LA FRANCESA",
@@ -44,6 +49,7 @@ const MENU_SECCIONES = [
   {
     id: "hamburguesas",
     titulo: "Hamburguesas",
+    usarImagenTitulo: true,
     bloqueUnico: {
       sabores: "",
       incluye: "PAPAS A LA FRANCESA",
@@ -58,6 +64,7 @@ const MENU_SECCIONES = [
   {
     id: "hot-dog",
     titulo: "Hot Dog",
+    usarImagenTitulo: true,
     bloqueUnico: {
       sabores: "",
       incluye: "PAPAS A LA FRANCESA",
@@ -70,6 +77,7 @@ const MENU_SECCIONES = [
   {
     id: "para-compartir",
     titulo: "Para Compartir",
+    usarImagenTitulo: true,
     bloqueUnico: {
       sabores: "",
       incluye: "SUJETO A DISPONIBILIDAD",
@@ -83,6 +91,7 @@ const MENU_SECCIONES = [
   {
     id: "nachos",
     titulo: "Nachos",
+    usarImagenTitulo: true,
     bloqueUnico: {
       sabores: "",
       incluye: "",
@@ -99,6 +108,7 @@ const MENU_SECCIONES = [
   {
     id: "especialidades",
     titulo: "Especialidades",
+    usarImagenTitulo: true,
     bloqueUnico: {
       sabores: "",
       incluye: "",
@@ -115,6 +125,7 @@ const MENU_SECCIONES = [
   {
     id: "cortes-finos",
     titulo: "Cortes Finos",
+    usarImagenTitulo: true,
     bloqueUnico: {
       sabores: "",
       incluye: "SUJETO A DISPONIBILIDAD.",
@@ -130,6 +141,7 @@ const MENU_SECCIONES = [
   {
     id: "fajitas-con-queso-gratinado",
     titulo: "Fajitas Con Queso Gratinado",
+    usarImagenTitulo: true,
     bloqueUnico: {
       sabores: "",
       incluye: "",
@@ -143,6 +155,7 @@ const MENU_SECCIONES = [
   {
     id: "alambres-con-queso-gratinado",
     titulo: "Alambres Con Queso Gratinado",
+    usarImagenTitulo: true,
     bloqueUnico: {
       sabores: "",
       incluye: "",
@@ -156,6 +169,7 @@ const MENU_SECCIONES = [
   {
     id: "queso-fundido",
     titulo: "Queso Fundido",
+    usarImagenTitulo: true,
     bloqueUnico: {
       sabores: "",
       incluye: "",
@@ -170,6 +184,7 @@ const MENU_SECCIONES = [
   {
     id: "pastas",
     titulo: "Pastas",
+    usarImagenTitulo: true,
     bloqueUnico: {
       sabores: "",
       incluye: "",
@@ -191,6 +206,7 @@ const MENU_SECCIONES = [
   {
     id: "arroz-frito",
     titulo: "Arroz Frito",
+    usarImagenTitulo: true,
     bloqueUnico: {
       sabores: "",
       incluye: "",
@@ -205,6 +221,7 @@ const MENU_SECCIONES = [
   {
     id: "molcajetes",
     titulo: "Molcajetes",
+    usarImagenTitulo: true,
     bloqueUnico: {
       sabores: "",
       incluye: "",
@@ -220,6 +237,7 @@ const MENU_SECCIONES = [
   {
     id: "camarones",
     titulo: "Camarones",
+    usarImagenTitulo: true,
     bloqueUnico: {
       sabores: "",
       incluye: "AL MOJO DE AJO / A LA DIABLA / A LA MANTEQUILLA.",
@@ -236,6 +254,7 @@ const MENU_SECCIONES = [
   {
     id: "ceviche-y-mariscos",
     titulo: "Ceviche y Mariscos",
+    usarImagenTitulo: true,
     bloqueUnico: {
       sabores: "",
       incluye: "",
@@ -250,6 +269,7 @@ const MENU_SECCIONES = [
   {
     id: "postres",
     titulo: "Postres",
+    usarImagenTitulo: true,
     bloqueUnico: {
       sabores: "",
       incluye: "",
@@ -262,6 +282,7 @@ const MENU_SECCIONES = [
   {
     id: "bebidas-sin-alcohol",
     titulo: "Bebidas Sin Alcohol",
+    usarImagenTitulo: true,
     bloqueUnico: {
       sabores: "",
       incluye: "",
@@ -286,6 +307,7 @@ const MENU_SECCIONES = [
   {
     id: "bebidas-con-alcohol",
     titulo: "Bebidas Con Alcohol",
+    usarImagenTitulo: true,
     bloqueUnico: {
       sabores: "",
       incluye: "",
@@ -327,6 +349,7 @@ const MENU_SECCIONES = [
   {
     id: "vinos",
     titulo: "Vinos",
+    usarImagenTitulo: true,
     bloqueUnico: {
       sabores: "",
       incluye: "",
@@ -339,6 +362,7 @@ const MENU_SECCIONES = [
   {
     id: "al-copeo",
     titulo: "Al Copeo",
+    usarImagenTitulo: true,
     bloqueUnico: {
       sabores: "",
       incluye: "",
@@ -380,6 +404,7 @@ const MENU_SECCIONES = [
   {
     id: "cervezas",
     titulo: "Cervezas",
+    usarImagenTitulo: true,
     bloqueUnico: {
       sabores: "",
       incluye: "",
@@ -402,6 +427,7 @@ const MENU_SECCIONES = [
   {
     id: "micheladas",
     titulo: "Micheladas",
+    usarImagenTitulo: true,
     bloqueUnico: {
       sabores: "",
       incluye: "",
@@ -442,6 +468,53 @@ const escaparHTML = (texto) =>
     '"': "&quot;",
     "'": "&#39;"
   }[char]));
+
+function obtenerSrcTitulo(sec) {
+  if (typeof sec.tituloImg === "string" && sec.tituloImg.trim()) {
+    return sec.tituloImg.trim();
+  }
+  const ext = (sec.tituloImgExt || EXTENSION_TITULOS_IMG).replace(/^\./, "");
+  return `${RUTA_TITULOS_IMG}/${sec.id}.${ext}`;
+}
+
+function renderTituloSeccion(sec) {
+  const textoSeguro = escaparHTML(sec.titulo);
+  const fallbackHTML = `<span class="seccion-menu__texto">${textoSeguro}</span>`;
+
+  if (!sec.usarImagenTitulo && !sec.tituloImg) {
+    return fallbackHTML;
+  }
+
+  const src = escaparHTML(obtenerSrcTitulo(sec));
+  return `
+    <span class="seccion-menu__media">
+      <img
+        class="seccion-menu__img"
+        src="${src}"
+        alt="${textoSeguro}"
+        loading="lazy"
+        decoding="async"
+      />
+    </span>
+  `;
+}
+
+function activarFallbackImagenesTitulo() {
+  if (!seccionesEl) return;
+  seccionesEl.querySelectorAll(".seccion-menu__img").forEach((img) => {
+    img.addEventListener(
+      "error",
+      () => {
+        const media = img.closest(".seccion-menu__media");
+        const texto = img.getAttribute("alt") || "";
+        if (media) {
+          media.outerHTML = `<span class="seccion-menu__texto">${escaparHTML(texto)}</span>`;
+        }
+      },
+      { once: true }
+    );
+  });
+}
 
 function pintarCabecera() {
   document.title = DATOS_RESTAURANTE.nombre;
@@ -559,7 +632,9 @@ function pintarMenu() {
 
       return `
         <section class="seccion-menu" data-seccion="${escaparHTML(sec.id)}">
-          <h2 class="seccion-menu__titulo">${escaparHTML(sec.titulo)}</h2>
+          <h2 class="seccion-menu__titulo">
+            ${renderTituloSeccion(sec)}
+          </h2>
           <div class="grid-menu">
             ${contenidoGrid}
           </div>
@@ -567,6 +642,8 @@ function pintarMenu() {
       `;
     })
     .join("");
+
+  activarFallbackImagenesTitulo();
 }
 
 pintarCabecera();
