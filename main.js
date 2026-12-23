@@ -475,6 +475,7 @@ const tituloEl = document.getElementById("titulo-restaurante");
 const subtituloEl = document.getElementById("subtitulo-restaurante");
 const pedidosEl = document.getElementById("pedidos-restaurante");
 const direccionEl = document.getElementById("direccion-restaurante");
+const direccionEnlaceEl = document.getElementById("direccion-enlace");
 const facebookEl = document.getElementById("facebook-restaurante");
 const facebookEnlaceEl = document.getElementById("facebook-enlace");
 const instagramEl = document.getElementById("instagram-restaurante");
@@ -496,6 +497,14 @@ const escaparHTML = (texto) =>
     '"': "&quot;",
     "'": "&#39;"
   }[char]));
+
+function obtenerUrlMapa(direccion) {
+  const destino = encodeURIComponent((direccion || "").trim());
+  const esApple = /iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent);
+  return esApple
+    ? `https://maps.apple.com/?daddr=${destino}&dirflg=d`
+    : `https://www.google.com/maps/dir/?api=1&destination=${destino}`;
+}
 
 function obtenerSrcTitulo(sec) {
   if (typeof sec.tituloImg === "string" && sec.tituloImg.trim()) {
@@ -588,6 +597,9 @@ function pintarCabecera() {
   }
   if (direccionEl) {
     direccionEl.textContent = DATOS_RESTAURANTE.direccion || "";
+  }
+  if (direccionEnlaceEl && DATOS_RESTAURANTE.direccion) {
+    direccionEnlaceEl.href = obtenerUrlMapa(DATOS_RESTAURANTE.direccion);
   }
   if (facebookEl) {
     facebookEl.textContent = DATOS_RESTAURANTE.facebook || "Facebook";
