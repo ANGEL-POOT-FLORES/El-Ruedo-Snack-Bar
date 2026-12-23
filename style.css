@@ -154,16 +154,35 @@ body {
   align-items: center;
   justify-content: center;
   gap: clamp(0.5rem, 2vw, 1rem);
-  font-family: "FuenteSecciones", "Arial Narrow", Impact, "Arial Black", sans-serif;
+  font-family: "Arial Narrow", Impact, "Arial Black", sans-serif;
   font-size: clamp(1.45rem, 4.5vw, 2.6rem);
   font-weight: 900;
   font-stretch: condensed;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
   line-height: 1.05;
   text-transform: uppercase;
   text-align: center;
   color: var(--barra);
   overflow-wrap: anywhere;
+}
+
+.seccion-menu__texto {
+  display: inline-block;
+}
+
+.seccion-menu__media {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: min(74vw, 520px);
+}
+
+.seccion-menu__img {
+  display: block;
+  width: auto;
+  height: clamp(1.85rem, 5.4vw, 3.25rem);
+  max-width: 100%;
+  object-fit: contain;
 }
 
 .seccion-menu__titulo::before,
