@@ -132,8 +132,11 @@ body {
 .barra-oscura__icono {
   width: 16px;
   height: 16px;
-  margin-top: 0.2rem;
   flex-shrink: 0;
+}
+
+.barra-oscura__dato .barra-oscura__icono {
+  margin-top: 0.2rem;
 }
 
 /* Contenedor principal */
@@ -228,7 +231,8 @@ body {
   background: var(--naranja-linea);
 }
 
-.grid-menu {
+.grid-menu,
+.grupo-menu__grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: clamp(0.9rem, 2.2vw, 1.25rem);
@@ -236,7 +240,7 @@ body {
 
 /* Solo bloques transparentes, sin tocar imágenes ni divisores */
 .tarjeta-platillo {
-  background: transparent;
+  background: var(--tarjeta);
   border-radius: 0;
   border-top: none;
   box-shadow: none;
@@ -270,7 +274,8 @@ body {
 }
 
 /* Textos dentro de los bloques: tipografía normal */
-.tarjeta-platillo__titulo {
+.tarjeta-platillo__titulo,
+.tarjeta-platillo__nombre {
   margin: 0;
   flex: 1 1 auto;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -302,7 +307,8 @@ body {
   text-align: right;
 }
 
-.tarjeta-platillo__desc {
+.tarjeta-platillo__desc,
+.tarjeta-platillo__descripcion {
   margin: 0.5rem 0 0;
   color: var(--muted);
   font-size: clamp(0.86rem, 1.8vw, 0.95rem);
