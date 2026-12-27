@@ -521,10 +521,11 @@ function obtenerUrlWhatsApp(telefono, textoOpcional = "") {
   const numeroInternacional =
     soloDigitos.length === 10 ? `52${soloDigitos}` : soloDigitos;
 
-  const base = `https://wa.me/${numeroInternacional}`;
-  return textoOpcional
-    ? `${base}?text=${encodeURIComponent(textoOpcional)}`
-    : base;
+  const params = new URLSearchParams({ phone: numeroInternacional });
+  if (textoOpcional) {
+    params.set("text", textoOpcional);
+  }
+  return `https://api.whatsapp.com/send?${params.toString()}`;
 }
 
 function obtenerSrcTitulo(sec) {
@@ -624,12 +625,10 @@ function pintarCabecera() {
     pedidosEl.textContent = telefonoTexto;
   }
   if (pedidosEnlaceEl) {
-    const urlWhatsApp = obtenerUrlWhatsApp(
-      telefonoTexto,
-      `Hola, me gustaría hacer un pedido o reservación en ${DATOS_RESTAURANTE.nombre}.`
-    );
+    const urlWhatsApp = obtenerUrlWhatsApp(telefonoTexto);
     if (urlWhatsApp) {
       pedidosEnlaceEl.href = urlWhatsApp;
+      pedidosEnlaceEl.dataset.waUrl = urlWhatsApp;
       pedidosEnlaceEl.style.display = "";
     } else {
       pedidosEnlaceEl.style.display = "none";
@@ -645,4 +644,4 @@ function pintarCabecera() {
   if (facebookEl) {
     facebookEl.textContent = DATOS_RESTAURANTE.facebook || "Facebook";
   }
-  if (faceboo
+  if (facebo
