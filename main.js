@@ -478,27 +478,35 @@ const MENU_SECCIONES = [
   }
 ];
 
-const tituloEl = document.getElementById("titulo-restaurante");
-const subtituloEl = document.getElementById("subtitulo-restaurante");
-const pedidosEl = document.getElementById("pedidos-restaurante");
-const pedidosEnlaceEl = document.getElementById("pedidos-enlace");
-const direccionEl = document.getElementById("direccion-restaurante");
-const direccionEnlaceEl = document.getElementById("direccion-enlace");
-const facebookEl = document.getElementById("facebook-restaurante");
-const facebookEnlaceEl = document.getElementById("facebook-enlace");
-const instagramEl = document.getElementById("instagram-restaurante");
-const instagramEnlaceEl = document.getElementById("instagram-enlace");
-const logoEl = document.getElementById("logo-restaurante");
-const seccionesEl = document.getElementById("menu-secciones");
+const $ = (id) => document.getElementById(id);
 
-const formatearDinero = (monto) =>
-  new Intl.NumberFormat(DATOS_RESTAURANTE.locale, {
-    style: "currency",
-    currency: DATOS_RESTAURANTE.moneda
-  }).format(monto);
+const tituloEl = $("titulo-restaurante");
+const subtituloEl = $("subtitulo-restaurante");
+const pedidosEl = $("pedidos-restaurante");
+const pedidosEnlaceEl = $("pedidos-enlace");
+const direccionEl = $("direccion-restaurante");
+const direccionEnlaceEl = $("direccion-enlace");
+const facebookEl = $("facebook-restaurante");
+const facebookEnlaceEl = $("facebook-enlace");
+const instagramEl = $("instagram-restaurante");
+const instagramEnlaceEl = $("instagram-enlace");
+const logoEl = $("logo-restaurante");
+const seccionesEl = $("menu-secciones");
+
+const formatearDinero = (monto) => {
+  try {
+    return new Intl.NumberFormat(DATOS_RESTAURANTE.locale || "es-MX", {
+      style: "currency",
+      currency: DATOS_RESTAURANTE.moneda || "MXN",
+      maximumFractionDigits: 0
+    }).format(monto);
+  } catch {
+    return `$${monto}`;
+  }
+};
 
 const escaparHTML = (texto) =>
-  String(texto).replace(/[&<>"']/g, (char) => ({
+  String(texto ?? "").replace(/[&<>"']/g, (char) => ({
     "&": "&amp;",
     "<": "&lt;",
     ">": "&gt;",
@@ -514,18 +522,11 @@ function obtenerUrlMapa(direccion) {
     : `https://www.google.com/maps/dir/?api=1&destination=${destino}`;
 }
 
-function obtenerUrlWhatsApp(telefono, textoOpcional = "") {
+function obtenerUrlWhatsApp(telefono) {
   const soloDigitos = String(telefono || "").replace(/\D/g, "");
   if (!soloDigitos) return "";
-
-  const numeroInternacional =
-    soloDigitos.length === 10 ? `52${soloDigitos}` : soloDigitos;
-
-  const params = new URLSearchParams({ phone: numeroInternacional });
-  if (textoOpcional) {
-    params.set("text", textoOpcional);
-  }
-  return `https://api.whatsapp.com/send?${params.toString()}`;
+  const numeroInternacional = soloDigitos.length === 10 ? `52${soloDigitos}` : soloDigitos;
+  return `https://wa.me/${numeroInternacional}`;
 }
 
 function obtenerSrcTitulo(sec) {
@@ -609,39 +610,147 @@ function activarFallbackImagenesGrupo() {
 }
 
 function pintarCabecera() {
-  document.title = DATOS_RESTAURANTE.nombre;
-  if (tituloEl) tituloEl.textContent = DATOS_RESTAURANTE.nombre;
-  if (subtituloEl) {
-    subtituloEl.textContent = DATOS_RESTAURANTE.horario || DATOS_RESTAURANTE.subtitulo || "";
-  }
-
-  const telefonoTexto =
-    DATOS_RESTAURANTE.telefono ||
-    (DATOS_RESTAURANTE.pedidosOReservaciones || "")
-      .replace(/^Pedidos o Reservaciones:\s*/i, "")
-      .trim();
-
-  if (pedidosEl) {
-    pedidosEl.textContent = telefonoTexto;
-  }
-  if (pedidosEnlaceEl) {
-    const urlWhatsApp = obtenerUrlWhatsApp(telefonoTexto);
-    if (urlWhatsApp) {
-      pedidosEnlaceEl.href = urlWhatsApp;
-      pedidosEnlaceEl.dataset.waUrl = urlWhatsApp;
-      pedidosEnlaceEl.style.display = "";
-    } else {
-      pedidosEnlaceEl.style.display = "none";
+  try {
+    document.title = DATOS_RESTAURANTE.nombre;
+    if (tituloEl) tituloEl.textContent = DATOS_RESTAURANTE.nombre;
+    if (subtituloEl) {
+      subtituloEl.textContent = DATOS_RESTAURANTE.horario || "";
     }
-  }
 
-  if (direccionEl) {
-    direccionEl.textContent = DATOS_RESTAURANTE.direccion || "";
+    const telefonoTexto =
+      DATOS_RESTAURANTE.telefono ||
+      (DATOS_RESTAURANTE.pedidosOReservaciones || "")
+        .replace(/^Pedidos o Reservaciones:\s*/i, "")
+        .trim();
+
+    if (pedidosEl) pedidosEl.textContent = telefonoTexto;
+    if (pedidosEnlaceEl) {
+      const urlWhatsApp = obtenerUrlWhatsApp(telefonoTexto);
+      if (urlWhatsApp) {
+        pedidosEnlaceEl.href = urlWhatsApp;
+        pedidosEnlaceEl.target = "_blank";
+        pedidosEnlaceEl.rel = "noopener noreferrer";
+        pedidosEnlaceEl.style.display = "";
+      } else {
+        pedidosEnlaceEl.style.display = "none";
+      }
+    }
+
+    if (direccionEl) direccionEl.textContent = DATOS_RESTAURANTE.direccion || "";
+    if (direccionEnlaceEl && DATOS_RESTAURANTE.direccion) {
+      direccionEnlaceEl.href = obtenerUrlMapa(DATOS_RESTAURANTE.direccion);
+    }
+    if (facebookEl) facebookEl.textContent = DATOS_RESTAURANTE.facebook || "Facebook";
+    if (facebookEnlaceEl && DATOS_RESTAURANTE.facebookUrl) {
+      facebookEnlaceEl.href = DATOS_RESTAURANTE.facebookUrl;
+    }
+    if (instagramEl) instagramEl.textContent = DATOS_RESTAURANTE.instagram || "Instagram";
+    if (instagramEnlaceEl && DATOS_RESTAURANTE.instagramUrl) {
+      instagramEnlaceEl.href = DATOS_RESTAURANTE.instagramUrl;
+    }
+    if (logoEl && DATOS_RESTAURANTE.logo) {
+      logoEl.src = DATOS_RESTAURANTE.logo;
+      logoEl.alt = DATOS_RESTAURANTE.logoAlt || DATOS_RESTAURANTE.nombre;
+    }
+  } catch (err) {
+    console.error("Error en pintarCabecera:", err);
   }
-  if (direccionEnlaceEl && DATOS_RESTAURANTE.direccion) {
-    direccionEnlaceEl.href = obtenerUrlMapa(DATOS_RESTAURANTE.direccion);
+}
+
+function pintarBloqueUnico(bloque) {
+  const saboresHTML = bloque.sabores
+    ? `<p class="tarjeta-platillo__sabores"><strong>Sabores:</strong> ${escaparHTML(bloque.sabores)}</p>`
+    : "";
+
+  const incluyeHTML = bloque.incluye
+    ? `<p class="tarjeta-platillo__incluye"><strong>Incluye:</strong> ${escaparHTML(bloque.incluye)}</p>`
+    : "";
+
+  const descripcionHTML = bloque.descripcion
+    ? `<p class="tarjeta-platillo__descripcion">${escaparHTML(bloque.descripcion)}</p>`
+    : "";
+
+  const variantesHTML = (bloque.variantes || [])
+    .map((v) => {
+      const precioHTML =
+        typeof v.precio === "number" && !Number.isNaN(v.precio)
+          ? `<span class="tarjeta-platillo__precio">${formatearDinero(v.precio)}</span>`
+          : "";
+
+      const notaHTML = v.nota
+        ? `<p class="tarjeta-platillo__nota">${escaparHTML(v.nota)}</p>`
+        : "";
+
+      return `
+        <div class="tarjeta-platillo__fila">
+          <div class="tarjeta-platillo__info">
+            <span class="tarjeta-platillo__nombre">${escaparHTML(v.nombre)}</span>
+            ${notaHTML}
+          </div>
+          ${precioHTML}
+        </div>
+      `;
+    })
+    .join("");
+
+  return `
+    <div class="tarjeta-platillo">
+      ${saboresHTML}
+      ${incluyeHTML}
+      ${descripcionHTML}
+      <div class="tarjeta-platillo__variantes">
+        ${variantesHTML}
+      </div>
+    </div>
+  `;
+}
+
+function pintarMenu() {
+  if (!seccionesEl) return;
+
+  try {
+    const html = GRUPOS_MENU.map((grupo) => {
+      const seccionesDelGrupo = MENU_SECCIONES.filter((s) => s.grupo === grupo.id);
+      if (!seccionesDelGrupo.length) return "";
+
+      const seccionesHTML = seccionesDelGrupo
+        .map(
+          (sec) => `
+            <section id="${escaparHTML(sec.id)}" class="seccion-menu">
+              <h2 class="seccion-menu__titulo">
+                ${renderTituloSeccion(sec)}
+              </h2>
+              ${sec.bloqueUnico ? pintarBloqueUnico(sec.bloqueUnico) : ""}
+            </section>
+          `
+        )
+        .join("");
+
+      return `
+        <div id="grupo-${escaparHTML(grupo.id)}" class="grupo-menu">
+          ${renderEncabezadoGrupo(grupo)}
+          <div class="grupo-menu__grid">
+            ${seccionesHTML}
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    seccionesEl.innerHTML = html;
+    activarFallbackImagenesGrupo();
+    activarFallbackImagenesTitulo();
+  } catch (err) {
+    console.error("Error en pintarMenu:", err);
   }
-  if (facebookEl) {
-    facebookEl.textContent = DATOS_RESTAURANTE.facebook || "Facebook";
-  }
-  if (facebo
+}
+
+function iniciar() {
+  pintarCabecera();
+  pintarMenu();
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", iniciar);
+} else {
+  iniciar();
+}
