@@ -1,6 +1,7 @@
 const DATOS_RESTAURANTE = {
   nombre: "El Ruedo Snack Bar",
   horario: "Horario: Martes a Domingo 2:00pm – 10:00pm",
+  telefono: "(984) 745 41 41",
   pedidosOReservaciones: "Pedidos o Reservaciones: (984) 745 41 41",
   direccion: "Av. Santiago Pacheco Cruz entre Calle 80a y 82 Felipe carrillo Puerto, Quintana Roo.",
   facebook: "El Ruedo Snack Bar",
@@ -480,6 +481,7 @@ const MENU_SECCIONES = [
 const tituloEl = document.getElementById("titulo-restaurante");
 const subtituloEl = document.getElementById("subtitulo-restaurante");
 const pedidosEl = document.getElementById("pedidos-restaurante");
+const pedidosEnlaceEl = document.getElementById("pedidos-enlace");
 const direccionEl = document.getElementById("direccion-restaurante");
 const direccionEnlaceEl = document.getElementById("direccion-enlace");
 const facebookEl = document.getElementById("facebook-restaurante");
@@ -510,6 +512,19 @@ function obtenerUrlMapa(direccion) {
   return esApple
     ? `https://maps.apple.com/?daddr=${destino}&dirflg=d`
     : `https://www.google.com/maps/dir/?api=1&destination=${destino}`;
+}
+
+function obtenerUrlWhatsApp(telefono, textoOpcional = "") {
+  const soloDigitos = String(telefono || "").replace(/\D/g, "");
+  if (!soloDigitos) return "";
+
+  const numeroInternacional =
+    soloDigitos.length === 10 ? `52${soloDigitos}` : soloDigitos;
+
+  const base = `https://wa.me/${numeroInternacional}`;
+  return textoOpcional
+    ? `${base}?text=${encodeURIComponent(textoOpcional)}`
+    : base;
 }
 
 function obtenerSrcTitulo(sec) {
@@ -598,9 +613,29 @@ function pintarCabecera() {
   if (subtituloEl) {
     subtituloEl.textContent = DATOS_RESTAURANTE.horario || DATOS_RESTAURANTE.subtitulo || "";
   }
+
+  const telefonoTexto =
+    DATOS_RESTAURANTE.telefono ||
+    (DATOS_RESTAURANTE.pedidosOReservaciones || "")
+      .replace(/^Pedidos o Reservaciones:\s*/i, "")
+      .trim();
+
   if (pedidosEl) {
-    pedidosEl.textContent = DATOS_RESTAURANTE.pedidosOReservaciones || "";
+    pedidosEl.textContent = telefonoTexto;
   }
+  if (pedidosEnlaceEl) {
+    const urlWhatsApp = obtenerUrlWhatsApp(
+      telefonoTexto,
+      `Hola, me gustaría hacer un pedido o reservación en ${DATOS_RESTAURANTE.nombre}.`
+    );
+    if (urlWhatsApp) {
+      pedidosEnlaceEl.href = urlWhatsApp;
+      pedidosEnlaceEl.style.display = "";
+    } else {
+      pedidosEnlaceEl.style.display = "none";
+    }
+  }
+
   if (direccionEl) {
     direccionEl.textContent = DATOS_RESTAURANTE.direccion || "";
   }
@@ -610,149 +645,4 @@ function pintarCabecera() {
   if (facebookEl) {
     facebookEl.textContent = DATOS_RESTAURANTE.facebook || "Facebook";
   }
-  if (facebookEnlaceEl && DATOS_RESTAURANTE.facebookUrl) {
-    facebookEnlaceEl.href = DATOS_RESTAURANTE.facebookUrl;
-  }
-  if (instagramEl) {
-    instagramEl.textContent = DATOS_RESTAURANTE.instagram || "Instagram";
-  }
-  if (instagramEnlaceEl && DATOS_RESTAURANTE.instagramUrl) {
-    instagramEnlaceEl.href = DATOS_RESTAURANTE.instagramUrl;
-  }
-  if (logoEl && DATOS_RESTAURANTE.logo) {
-    logoEl.src = DATOS_RESTAURANTE.logo;
-    logoEl.alt = DATOS_RESTAURANTE.logoAlt || DATOS_RESTAURANTE.nombre;
-  }
-}
-
-function pintarBloqueUnico(bloque) {
-  const variantesHTML = (bloque.variantes || [])
-    .map((v) => {
-      const precioHTML =
-        typeof v.precio === "number" && !Number.isNaN(v.precio)
-          ? `<span class="tarjeta-platillo__precio">${formatearDinero(v.precio)}</span>`
-          : "";
-
-      const notaHTML = v.nota
-        ? `<p class="tarjeta-platillo__nota">${escaparHTML(v.nota)}</p>`
-        : "";
-
-      return `
-        <div class="tarjeta-platillo__fila">
-          <div class="tarjeta-platillo__info">
-            <span class="tarjeta-platillo__titulo">${escaparHTML(v.nombre)}</span>
-            ${notaHTML}
-          </div>
-          ${precioHTML}
-        </div>
-      `;
-    })
-    .join("");
-
-  const descripcionHTML = bloque.descripcion
-    ? `<p class="tarjeta-platillo__desc tarjeta-platillo__desc--top">${escaparHTML(bloque.descripcion)}</p>`
-    : "";
-
-  const incluyeHTML = bloque.incluye
-    ? `<p class="tarjeta-platillo__incluye tarjeta-platillo__incluye--top"><strong>Incluye:</strong> ${escaparHTML(bloque.incluye)}</p>`
-    : "";
-
-  const saboresHTML = bloque.sabores
-    ? `<p class="tarjeta-platillo__sabores"><strong>Sabores:</strong> ${escaparHTML(bloque.sabores)}</p>`
-    : "";
-
-  return `
-    <article class="tarjeta-platillo tarjeta-platillo--bloque">
-      <div>
-        ${descripcionHTML}
-        ${incluyeHTML}
-        <div class="tarjeta-platillo__lista">${variantesHTML}</div>
-        ${saboresHTML}
-      </div>
-    </article>
-  `;
-}
-
-function pintarMenu() {
-  if (!seccionesEl) return;
-
-  if (!MENU_SECCIONES.length) {
-    seccionesEl.innerHTML = `<p>No hay platillos disponibles.</p>`;
-    return;
-  }
-
-  seccionesEl.innerHTML = GRUPOS_MENU
-    .map((grupo) => {
-      const seccionesGrupo = MENU_SECCIONES.filter(
-        (sec) => (sec.grupo || "alimentos") === grupo.id
-      );
-      if (!seccionesGrupo.length) return "";
-
-      const seccionesHTML = seccionesGrupo
-        .map((sec) => {
-          const contenidoGrid = sec.bloqueUnico
-            ? pintarBloqueUnico(sec.bloqueUnico)
-            : (sec.platillos || [])
-                .map((platillo) => {
-                  const saboresHTML = platillo.sabores
-                    ? `<p class="tarjeta-platillo__sabores"><strong>Sabores:</strong> ${escaparHTML(platillo.sabores)}</p>`
-                    : "";
-
-                  const incluyeHTML = platillo.incluye
-                    ? `<p class="tarjeta-platillo__incluye"><strong>Incluye:</strong> ${escaparHTML(platillo.incluye)}</p>`
-                    : "";
-
-                  const descHTML =
-                    !saboresHTML && !incluyeHTML && platillo.descripcion
-                      ? `<p class="tarjeta-platillo__desc">${escaparHTML(platillo.descripcion)}</p>`
-                      : "";
-
-                  const precioHTML =
-                    typeof platillo.precio === "number" && !Number.isNaN(platillo.precio)
-                      ? `<span class="tarjeta-platillo__precio">${formatearDinero(platillo.precio)}</span>`
-                      : "";
-
-                  return `
-                    <article class="tarjeta-platillo">
-                      <div>
-                        <div class="tarjeta-platillo__cabecera">
-                          <h3 class="tarjeta-platillo__titulo">${escaparHTML(platillo.nombre)}</h3>
-                          ${precioHTML}
-                        </div>
-                        ${saboresHTML}
-                        ${incluyeHTML}
-                        ${descHTML}
-                      </div>
-                    </article>
-                  `;
-                })
-                .join("");
-
-          return `
-            <section class="seccion-menu" data-seccion="${escaparHTML(sec.id)}">
-              <h2 class="seccion-menu__titulo">
-                ${renderTituloSeccion(sec)}
-              </h2>
-              <div class="grid-menu">
-                ${contenidoGrid}
-              </div>
-            </section>
-          `;
-        })
-        .join("");
-
-      return `
-        <div class="grupo-menu" data-grupo="${escaparHTML(grupo.id)}">
-          ${renderEncabezadoGrupo(grupo)}
-          ${seccionesHTML}
-        </div>
-      `;
-    })
-    .join("");
-
-  activarFallbackImagenesGrupo();
-  activarFallbackImagenesTitulo();
-}
-
-pintarCabecera();
-pintarMenu();
+  if (faceboo
