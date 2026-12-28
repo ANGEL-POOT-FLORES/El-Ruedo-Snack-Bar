@@ -651,6 +651,13 @@ function pintarCabecera() {
     if (logoEl && DATOS_RESTAURANTE.logo) {
       logoEl.src = DATOS_RESTAURANTE.logo;
       logoEl.alt = DATOS_RESTAURANTE.logoAlt || DATOS_RESTAURANTE.nombre;
+      logoEl.addEventListener(
+        "error",
+        () => {
+          logoEl.style.display = "none";
+        },
+        { once: true }
+      );
     }
   } catch (err) {
     console.error("Error en pintarCabecera:", err);
